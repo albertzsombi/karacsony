@@ -53,6 +53,10 @@
     .primary { width: 100%; margin-top: 24px; color: #10251d;
       background: linear-gradient(135deg,#9dd38b,#5eaa68); box-shadow: 0 8px 24px rgba(76,155,91,.2); }
     .secondary { color: var(--cream); background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); }
+    .field-error { color: #ffb6a9; font: 12px Arial,sans-serif; min-height: 0; margin-top: 5px; }
+    .field-error:empty { display: none; }
+    input.invalid { border-color: #ff8175; box-shadow: 0 0 0 2px rgba(255,129,117,.12); }
+    input.valid { border-color: #8fcf83; }
     .error { color: #ffb6a9; min-height: 22px; font: 13px Arial,sans-serif; margin-top: 12px; text-align: center; }
     .hidden { display: none !important; }
     .intro-copy { white-space: pre-line; }
@@ -93,11 +97,14 @@
     <p class="subtitle">Három kérdés, és kezdődhet a kaland…</p>
     <form id="loginForm">
       <label for="name">Mi a neved?</label>
-      <input id="name" autocomplete="off" placeholder="A válaszod…" required>
+      <input id="name" autocomplete="off" placeholder="A válaszod…" required aria-describedby="nameError">
+      <div class="field-error" id="nameError" role="alert"></div>
       <label for="date">Mikor jöttél össze a pároddal?</label>
-      <input id="date" autocomplete="off" placeholder="ÉÉÉÉ.HH.NN." required>
+      <input id="date" autocomplete="off" placeholder="ÉÉÉÉ.HH.NN." required aria-describedby="dateError">
+      <div class="field-error" id="dateError" role="alert"></div>
       <label for="pet">Mi a háziállatod neve?</label>
-      <input id="pet" autocomplete="off" placeholder="A válaszod…" required>
+      <input id="pet" autocomplete="off" placeholder="A válaszod…" required aria-describedby="petError">
+      <div class="field-error" id="petError" role="alert"></div>
       <button class="primary" type="submit">BELÉPÉS</button>
       <div class="error" id="loginError" role="status"></div>
     </form>
@@ -204,20 +211,58 @@ const show = id => {
   ["login", "intro", "game", "finished"].forEach(x => $(x).classList.add("hidden"));
   $(id).classList.remove("hidden");
 };
-const norm = value => value.trim().toLocaleLowerCase("hu-HU");
+const norm = value => value.trim().toLocaleLowerCase("hu-HU").normalize("NFC");
+// A dátumnál a szóköz és a záró pont nem számít, így több szokásos írásmód is elfogadott.
+const normDate = value => value.trim().replace(/\\s+/g, "").replace(/[.\\-/]+$/g, "").replace(/[\\-/]/g, ".").toLocaleLowerCase("hu-HU");
 let current = 0;
+
+function validateLoginField(inputId, errorId, isCorrect, message) {
+  const input = $(inputId);
+  const error = $(errorId);
+  input.classList.remove("invalid", "valid");
+  if (isCorrect) {
+    input.classList.add("valid");
+    error.textContent = "";
+    return true;
+  }
+  input.classList.add("invalid");
+  error.textContent = message;
+  return false;
+}
 
 $("loginForm").addEventListener("submit", event => {
   event.preventDefault();
-  const valid = norm($("name").value) === norm(answers.name)
-    && norm($("date").value) === norm(answers.date)
-    && norm($("pet").value) === norm(answers.pet);
-  if (!valid) {
-    $("loginError").textContent = "Hmm… valami nem stimmel. Próbáld újra! ❤️";
-    return;
-  }
+  const nameOk = validateLoginField(
+    "name", "nameError",
+    norm($("name").value) === norm(answers.name),
+    "A név nem stimmel. Próbáld újra!"
+  );
+  const dateOk = validateLoginField(
+    "date", "dateError",
+    normDate($("date").value) === normDate(answers.date),
+    "A dátum nem stimmel. Például: 2024.11.24."
+  );
+  const petOk = validateLoginField(
+    "pet", "petError",
+    norm($("pet").value) === norm(answers.pet),
+    "A háziállat neve nem stimmel. Figyelj az ékezetre is!"
+  );
+
   $("loginError").textContent = "";
-  show("intro");
+  if (nameOk && dateOk && petOk) {
+    show("intro");
+  } else {
+    const firstInvalid = document.querySelector("#login input.invalid");
+    if (firstInvalid) firstInvalid.focus();
+  }
+});
+
+// Gépelés közben az adott mező hibajelzése eltűnik, hogy újra próbálkozhasson.
+["name", "date", "pet"].forEach(id => {
+  $(id).addEventListener("input", () => {
+    $(id).classList.remove("invalid", "valid");
+    $(`${id}Error`).textContent = "";
+  });
 });
 
 $("startBtn").addEventListener("click", () => {
