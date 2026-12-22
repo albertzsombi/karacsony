@@ -1,119 +1,211 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10251d">
-  <title>Karácsonyi kincskeresés 🎄</title>
-  <style>
-    :root {
-      --forest: #10251d; --forest2: #19382b; --cream: #fff8eb;
-      --gold: #e8bd68; --muted: #d7d0c2; --red: #a83e3e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--cream);
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(ellipse at 15% 10%, rgba(232,189,104,.14), transparent 35%),
-        radial-gradient(ellipse at 90% 85%, rgba(168,62,62,.16), transparent 35%),
-        linear-gradient(145deg, #0b1914, var(--forest) 55%, #172c22);
-      display: grid; place-items: center; padding: 24px;
-    }
-    .snow { position: fixed; inset: 0; pointer-events: none; opacity: .35;
-      background-image: radial-gradient(2px 2px at 20px 30px,#fff,transparent),
-      radial-gradient(2px 2px at 90px 80px,#fff,transparent),
-      radial-gradient(1.5px 1.5px at 160px 140px,#fff,transparent);
-      background-size: 210px 190px; }
-    .shell { width: min(100%, 620px); position: relative; }
-    .card {
-      background: rgba(25,56,43,.88); border: 1px solid rgba(232,189,104,.45);
-      border-radius: 24px; padding: clamp(24px, 6vw, 46px);
-      box-shadow: 0 24px 80px rgba(0,0,0,.38); backdrop-filter: blur(8px);
-    }
-    .topline { color: var(--gold); text-transform: uppercase; letter-spacing: .22em;
-      font: 700 11px/1.5 Arial,sans-serif; text-align: center; }
-    h1 { font-size: clamp(32px, 8vw, 48px); line-height: 1.08; text-align: center;
-      margin: 12px 0 10px; font-weight: 500; }
-    h2 { font-size: 27px; text-align: center; font-weight: 500; margin: 12px 0 18px; }
-    p { color: var(--muted); line-height: 1.7; font-size: 17px; }
-    .subtitle { text-align: center; margin: 0 0 28px; }
-    .ornament { text-align: center; font-size: 30px; margin: 8px 0 18px; }
-    label { display: block; color: var(--cream); font: 600 13px Arial,sans-serif; margin: 16px 0 7px; }
-    input {
-      width: 100%; padding: 15px 16px; border-radius: 12px; border: 1px solid #587362;
-      background: #10251d; color: white; font: 16px Arial,sans-serif; outline: none;
-    }
-    input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,189,104,.13); }
-    button {
-      border: 0; border-radius: 14px; padding: 16px 22px; cursor: pointer;
-      font: 800 14px Arial,sans-serif; letter-spacing: .08em; transition: transform .15s, filter .15s;
-    }
-    button:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .primary { width: 100%; margin-top: 24px; color: #10251d;
-      background: linear-gradient(135deg,#9dd38b,#5eaa68); box-shadow: 0 8px 24px rgba(76,155,91,.2); }
-    .secondary { color: var(--cream); background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); }
-    .field-error { color: #ffb6a9; font: 12px Arial,sans-serif; min-height: 0; margin-top: 5px; }
-    .field-error:empty { display: none; }
-    input.invalid { border-color: #ff8175; box-shadow: 0 0 0 2px rgba(255,129,117,.12); }
-    input.valid { border-color: #8fcf83; }
-    .error { color: #ffb6a9; min-height: 22px; font: 13px Arial,sans-serif; margin-top: 12px; text-align: center; }
-    .hidden { display: none !important; }
-    .intro-copy { white-space: pre-line; }
-    .progress { height: 6px; background: rgba(255,255,255,.12); border-radius: 9px; overflow: hidden; margin: 22px 0 8px; }
-    .bar { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
-    .step { color: var(--gold); text-align: center; font: 700 11px Arial,sans-serif; letter-spacing: .16em; }
-    .clue { background: rgba(8,24,17,.42); border: 1px solid rgba(232,189,104,.22);
-      border-radius: 16px; padding: 22px; margin: 20px 0; text-align: center; }
-    .clue p { color: var(--cream); font-size: 20px; margin: 0; }
-    .gift-icon { font-size: 42px; text-align: center; margin: 10px 0; }
-    .success { text-align: center; }
-    .success h2 { color: var(--gold); }
-    .confetti-piece {
-      position: fixed; top: -14px; width: 9px; height: 14px;
-      z-index: 20; pointer-events: none; opacity: .95;
-      animation: confetti-fall 3.8s linear forwards;
-    }
-    @keyframes confetti-fall {
-      0% { transform: translate3d(0,-5vh,0) rotate(0deg); opacity: 1; }
-      100% { transform: translate3d(var(--drift),110vh,0) rotate(780deg); opacity: .15; }
-    }
-    .finished-glow { animation: glow-pulse 1.8s ease-in-out infinite alternate; }
-    @keyframes glow-pulse {
-      from { text-shadow: 0 0 5px rgba(232,189,104,.15); }
-      to { text-shadow: 0 0 24px rgba(232,189,104,.8); }
-    }
-    .tiny { text-align: center; color: #aeb9af; font: 11px Arial,sans-serif; margin-top: 22px; }
-    @media (max-width: 420px) { body { padding: 14px; } .card { border-radius: 18px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a3132b">
+<title>Noi karácsonyi kincskeresése 🎄</title>
+<style>
+:root{
+  --red:#b51f36;--deep-red:#741326;--green:#145b38;--deep-green:#083c29;
+  --gold:#ffd66b;--cream:#fff8e9;--pink:#ffb5c8;--ink:#203126;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#092c20}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 15%,rgba(255,215,110,.20),transparent 36%),
+    radial-gradient(ellipse at 8% 85%,rgba(255,95,130,.18),transparent 30%),
+    radial-gradient(ellipse at 95% 70%,rgba(255,215,110,.15),transparent 32%),
+    linear-gradient(145deg,#082d20 0%,#145b38 48%,#09271d 100%);
+  display:grid;place-items:center;padding:100px 24px 70px;
+}
+button,input{font:inherit}
+.hidden{display:none!important}
+.snow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.72;
+  background-image:
+    radial-gradient(3px 3px at 30px 40px,#fff 45%,transparent 55%),
+    radial-gradient(2px 2px at 110px 120px,#fff 45%,transparent 55%),
+    radial-gradient(4px 4px at 190px 70px,#fff 45%,transparent 55%),
+    radial-gradient(2px 2px at 70px 190px,#fff 45%,transparent 55%);
+  background-size:230px 230px;
+  animation:snow-drift 12s linear infinite;
+}
+@keyframes snow-drift{to{background-position:0 230px,0 460px,0 690px,0 920px}}
+/* Két oldalt lelógó, fényfüzéres karácsonyi girland */
+.garland{
+  position:fixed;z-index:2;top:-18px;height:calc(100vh + 36px);width:74px;
+  pointer-events:none;opacity:.95;
+  background:
+    radial-gradient(ellipse at 50% 8%,#2d8a4c 0 17px,transparent 18px),
+    radial-gradient(ellipse at 40% 24%,#1b713d 0 20px,transparent 21px),
+    radial-gradient(ellipse at 65% 42%,#2d8a4c 0 18px,transparent 19px),
+    radial-gradient(ellipse at 42% 60%,#1b713d 0 21px,transparent 22px),
+    radial-gradient(ellipse at 60% 79%,#2d8a4c 0 19px,transparent 20px),
+    radial-gradient(ellipse at 42% 96%,#1b713d 0 20px,transparent 21px);
+  filter:drop-shadow(0 3px 4px #04180f);
+}
+.garland.left{left:0;transform:rotate(3deg)}
+.garland.right{right:0;transform:scaleX(-1) rotate(3deg)}
+.garland:after{
+  content:"";position:absolute;inset:0 17px;
+  background:repeating-linear-gradient(175deg,transparent 0 42px,rgba(255,214,107,.9) 43px 47px,transparent 48px 83px);
+  mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);
+  animation:twinkle 1.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.35}to{opacity:1;filter:drop-shadow(0 0 7px #ffe58d)}}
+.light-string{
+  position:fixed;z-index:3;top:0;left:0;width:100%;height:34px;pointer-events:none;
+  background:radial-gradient(circle at 5% 16px,#ff5b67 0 5px,transparent 6px),
+  radial-gradient(circle at 15% 16px,#ffe17b 0 5px,transparent 6px),
+  radial-gradient(circle at 25% 16px,#7ff0a4 0 5px,transparent 6px),
+  radial-gradient(circle at 35% 16px,#ff5b67 0 5px,transparent 6px),
+  radial-gradient(circle at 45% 16px,#ffe17b 0 5px,transparent 6px),
+  radial-gradient(circle at 55% 16px,#7ff0a4 0 5px,transparent 6px),
+  radial-gradient(circle at 65% 16px,#ff5b67 0 5px,transparent 6px),
+  radial-gradient(circle at 75% 16px,#ffe17b 0 5px,transparent 6px),
+  radial-gradient(circle at 85% 16px,#7ff0a4 0 5px,transparent 6px),
+  radial-gradient(circle at 95% 16px,#ff5b67 0 5px,transparent 6px);
+  filter:drop-shadow(0 0 6px #ffe17b);animation:bulbs 1s steps(2,end) infinite alternate;
+}
+@keyframes bulbs{from{opacity:.65}to{opacity:1}}
+/* A Mikulás és a rénszarvasok időnként átszáguldanak az égen */
+.santa-track{
+  position:fixed;z-index:1;top:38px;left:-340px;white-space:nowrap;
+  font-family:Arial,sans-serif;font-size:clamp(25px,4vw,42px);
+  pointer-events:none;filter:drop-shadow(0 4px 4px #03190f);
+  animation:santa-ride 22s linear infinite;
+}
+@keyframes santa-ride{
+  0%{transform:translateX(-10vw) translateY(0) rotate(-2deg)}
+  45%{transform:translateX(65vw) translateY(10px) rotate(2deg)}
+  100%{transform:translateX(150vw) translateY(-4px) rotate(-1deg)}
+}
+.floaty{
+  position:fixed;z-index:1;pointer-events:none;font-size:clamp(22px,3vw,34px);
+  animation:float-around 5s ease-in-out infinite;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));
+}
+.floaty.one{left:8%;top:18%;animation-delay:-1s}
+.floaty.two{right:8%;top:22%;animation-delay:-3s}
+.floaty.three{left:8%;bottom:14%;animation-delay:-2s}
+.floaty.four{right:8%;bottom:13%;animation-delay:-4s}
+@keyframes float-around{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(10deg)}}
+.shell{width:min(100%,630px);position:relative;z-index:5}
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,rgba(181,31,54,.96),rgba(116,19,38,.96) 52%,rgba(20,91,56,.97));
+  border:3px solid var(--gold);border-radius:28px;
+  padding:clamp(24px,6vw,46px);
+  box-shadow:0 0 0 5px rgba(255,255,255,.13),0 22px 70px rgba(0,0,0,.5),inset 0 0 30px rgba(255,255,255,.08);
+  animation:card-pop .65s cubic-bezier(.2,1.4,.4,1) both;
+}
+.card:before,.card:after{content:"✨ 🎀 ✨";position:absolute;top:8px;font-size:17px;opacity:.8;pointer-events:none}
+.card:before{left:13px}.card:after{right:13px}
+@keyframes card-pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.12;text-align:center;margin:15px 0;color:#fff4d5;text-shadow:0 3px 0 #7a1429,0 0 18px rgba(255,221,125,.55)}
+h2{font-size:clamp(24px,5vw,30px);text-align:center;font-weight:500;margin:12px 0 18px;color:#fff1c9}
+p{color:#fff7e9;line-height:1.7;font-size:17px}
+label{display:block;color:#fff7e9;font:700 13px Arial,sans-serif;margin:16px 0 7px}
+input{
+  width:100%;padding:15px 16px;border-radius:13px;border:2px solid #ffd66b;
+  background:rgba(7,48,31,.85);color:white;font:16px Arial,sans-serif;outline:none;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.22);transition:border-color .2s,transform .2s;
+}
+input::placeholder{color:#c8d8ca}
+input:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,214,107,.22)}
+input.invalid{border-color:#ff8b8b;box-shadow:0 0 0 3px rgba(255,60,60,.2)}
+input.valid{border-color:#9bffad;box-shadow:0 0 0 3px rgba(80,255,120,.2)}
+.field-error{color:#ffe0e0;font:700 12px Arial,sans-serif;margin-top:6px;min-height:15px;text-shadow:0 1px 2px #5d0011}
+.field-error:empty{display:none}
+button{
+  border:2px solid #fff0b4;border-radius:16px;padding:16px 22px;cursor:pointer;
+  font:900 15px Arial,sans-serif;letter-spacing:.08em;
+  transition:transform .16s,filter .16s,box-shadow .16s;
+}
+button:hover{transform:translateY(-3px) scale(1.015);filter:brightness(1.1);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+button:active{transform:scale(.98)}
+.primary{
+  width:100%;margin-top:24px;color:#5a1721;
+  background:linear-gradient(135deg,#fff1a8,#ffc94f 55%,#ff9d42);
+  box-shadow:0 6px 0 #a85b25,0 10px 24px rgba(0,0,0,.2);
+  text-shadow:0 1px rgba(255,255,255,.6);
+}
+.error{color:#ffe4e4;min-height:20px;font:700 13px Arial,sans-serif;margin-top:12px;text-align:center}
+.intro-copy{white-space:pre-line}
+.intro-top{text-align:center;font-size:clamp(28px,6vw,40px);margin:10px 0 16px;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.progress{height:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin:22px 0 8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#9cff9d,#ffe16a,#ff9b59);transition:width .5s;border-radius:99px}
+.step{color:#ffe99c;text-align:center;font:900 12px Arial,sans-serif;letter-spacing:.16em}
+.gift-icon{text-align:center;font-size:46px;margin:12px 0;animation:bounce 1.5s ease-in-out infinite}
+.clue{background:rgba(5,44,28,.72);border:2px dashed #ffdc7a;border-radius:18px;padding:22px;margin:20px 0;text-align:center;box-shadow:inset 0 0 22px rgba(0,0,0,.16)}
+.clue p{color:#fff9e9;font-size:clamp(18px,4vw,21px);margin:0;white-space:pre-line}
+.subtitle{text-align:center;margin:0 0 24px}
+.success{text-align:center}
+.success h1{animation:wiggle .8s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.tiny{display:none}
+.confetti-piece{
+  position:fixed;top:-18px;width:10px;height:16px;z-index:50;pointer-events:none;
+  opacity:.98;animation:confetti-fall 3.6s cubic-bezier(.15,.55,.5,1) forwards;
+}
+@keyframes confetti-fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:1}
+  100%{transform:translate3d(var(--drift),112vh,0) rotate(900deg);opacity:.12}
+}
+.pop-emoji{position:fixed;z-index:49;pointer-events:none;font-size:30px;animation:emoji-pop 1.4s ease-out forwards}
+@keyframes emoji-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-65%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-150%) scale(.7)}}
+.finish-stamp{font-size:clamp(36px,8vw,60px);text-align:center;animation:bounce 1s infinite}
+@media(max-width:600px){
+  body{padding:86px 15px 42px}
+  .garland{width:30px;opacity:.65}
+  .floaty{font-size:22px;opacity:.7}
+  .floaty.one{left:2%;top:13%}.floaty.two{right:2%;top:15%}
+  .floaty.three{left:2%;bottom:5%}.floaty.four{right:2%;bottom:5%}
+  .card{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
-<div class="snow"></div>
+<div class="snow" aria-hidden="true"></div>
+<div class="garland left" aria-hidden="true"></div><div class="garland right" aria-hidden="true"></div>
+<div class="light-string" aria-hidden="true"></div>
+<div class="santa-track" aria-hidden="true">🦌 🦌 🦌 🛷 🎅🏻 ✨</div>
+<div class="floaty one" aria-hidden="true">🎄</div>
+<div class="floaty two" aria-hidden="true">🔔</div>
+<div class="floaty three" aria-hidden="true">🍬</div>
+<div class="floaty four" aria-hidden="true">🎁</div>
+
 <main class="shell">
+  <!-- A belépőoldalon szándékosan csak a három kérdés és a gomb látszik. -->
   <section class="card" id="login">
-    <div class="topline">Egy apró karácsonyi küldetés</div>
-    <div class="ornament">✦ 🎄 ✦</div>
-    <h1>Belépés a<br>kincskereséshez</h1>
-    <p class="subtitle">Három kérdés, és kezdődhet a kaland…</p>
-    <form id="loginForm">
+    <form id="loginForm" novalidate>
       <label for="name">Mi a neved?</label>
       <input id="name" autocomplete="off" placeholder="A válaszod…" required aria-describedby="nameError">
       <div class="field-error" id="nameError" role="alert"></div>
+
       <label for="date">Mikor jöttél össze a pároddal?</label>
       <input id="date" autocomplete="off" placeholder="ÉÉÉÉ.HH.NN." required aria-describedby="dateError">
       <div class="field-error" id="dateError" role="alert"></div>
+
       <label for="pet">Mi a háziállatod neve?</label>
       <input id="pet" autocomplete="off" placeholder="A válaszod…" required aria-describedby="petError">
       <div class="field-error" id="petError" role="alert"></div>
-      <button class="primary" type="submit">BELÉPÉS</button>
+
+      <button class="primary" type="submit">🎅 BELÉPÉS 🎅</button>
       <div class="error" id="loginError" role="status"></div>
     </form>
-    <div class="tiny">✧ Csak annak, akinek szól. ✧</div>
   </section>
 
   <section class="card hidden" id="intro">
-    <div class="topline">Küldetés feloldva</div>
-    <div class="ornament">🎄 ✨ 🎁 ✨ 🎄</div>
+    <div class="intro-top">🎄✨🎁🦌🎅🏻🎁✨🎄</div>
     <h1>Szia Noi!</h1>
     <p class="intro-copy">Sajnos nem lehetek most veled, viszont csináltam neked egy kis meglepetést 🤗
 
@@ -124,39 +216,35 @@ Meg kell küzdened érte!! 💪💪
 A játék egyszerű: kapsz egy találós kérdést, és ha megfejted, megleled az ajándékodat 🎁🕵️‍♀️ Ha megvan az ajándék, a rajta lévő kódot beírva ide kapod meg a következő találós kérdést 🙀
 
 Indulhat a móka?</p>
-    <button class="primary" id="startBtn">KEZDÉS</button>
+    <button class="primary" id="startBtn">🎁 KEZDÉS 🎁</button>
   </section>
 
   <section class="card hidden" id="game">
-    <div class="topline">A karácsonyi kincsvadászat</div>
+    <div class="intro-top">🎅🏻🎄🦌✨🎄🎅🏻</div>
     <div class="progress"><div class="bar" id="bar"></div></div>
     <div class="step" id="stepLabel">1 / 5 AJÁNDÉK</div>
-    <div class="gift-icon">🔎</div>
+    <div class="gift-icon">🕵️‍♀️🔎🎁</div>
     <h2 id="clueTitle">Az első nyom</h2>
     <div class="clue"><p id="clueText"></p></div>
-    <p class="subtitle">Ha megtaláltad az ajándékot, írd be az arra ragasztott 5 karakteres kódot!</p>
-    <form id="codeForm">
+    <p class="subtitle">Ha megtaláltad az ajándékot, írd be az arra ragasztott 5 karakteres kódot! 🎀</p>
+    <form id="codeForm" novalidate>
       <label for="code">Az ajándékon talált kód</label>
-      <input id="code" maxlength="5" minlength="5" autocomplete="off" placeholder="_____">
-      <button class="primary" type="submit">KÓD ELLENŐRZÉSE</button>
+      <input id="code" maxlength="5" minlength="5" autocomplete="off" placeholder="_ _ _ _ _">
+      <button class="primary" type="submit">✨ KÓD ELLENŐRZÉSE ✨</button>
       <div class="error" id="codeError" role="status"></div>
     </form>
   </section>
 
   <section class="card hidden success" id="finished">
-    <div class="ornament finished-glow">🎁 🎄 ❤️ 🎄 🎁</div>
-    <div class="topline">Küldetés teljesítve</div>
+    <div class="finish-stamp">🏆🎁🎄🎁🏆</div>
     <h1>Sikerült megtalálnod az összes ajándékot!!!!4!!4!! 🎁🎁🎁</h1>
     <p>Nagyon ügyes vagy! 🥰🥰</p>
     <p>Boldog karácsonyt és holnap találkozunk! 🎄❣️</p>
+    <div class="finish-stamp">🎅🏻🦌✨❤️✨🦌🎅🏻</div>
   </section>
 </main>
+
 <script>
-/*
-  SZEMÉLYRE SZABÁS:
-  Cseréld ki az alábbi 5 kódot és 5 találós kérdést a sajátjaidra.
-  Minden kód pontosan 5 karakter legyen.
-*/
 const answers = {
   name: "Noi",
   date: "2024.11.24.",
@@ -167,62 +255,91 @@ const treasures = [
   {
     code: "JAN30",
     title: "Az első nyom",
-    clue: "Egy különleges nap emlékét őrzöm,
+    clue: `Egy különleges nap emlékét őrzöm,
 Általában jól állok a nőkön.
 Egy éve én voltam a főszereplő.
-Remélem, ennyi segítség elegendő."
+Remélem, ennyi segítség elegendő.`
   },
   {
     code: "JUN21",
     title: "A második nyom",
-    clue: "Ázom, fázom itt egyedül.
+    clue: `Ázom, fázom itt egyedül.
 Ha elutazunk mindenki beleül.
 Ez most elég könnyű lett.
-De azért remélem tetszett. :)"
+De azért remélem tetszett. :)`
   },
   {
     code: "XSA74",
     title: "A harmadik nyom",
-    clue: "Drága voltam nem mondom.
+    clue: `Drága voltam nem mondom.
 A húslevest a hasamban hordom.
 A kabátom megvan még.
-Benne van az ajándék."
+Benne van az ajándék.`
   },
   {
     code: "GSD41",
     title: "A negyedik nyom",
-    clue: "Nagy vagyok az tuti.
+    clue: `Nagy vagyok az tuti.
 Rajtam megy a mozi.
 Üres lett most ez a szoba.
-Gyere értem kapj el Duda."
+Gyere értem kapj el Duda.`
   },
   {
     code: "JAN29",
     title: "Az utolsó nyom",
-    clue: "Kastély vagyok a legpuhább.
+    clue: `Kastély vagyok a legpuhább.
 Az én királyom a legbutább.
 Na jó nem is buta.
-Ő a legcukibb kutya."
+Ő a legcukibb kutya.`
   }
 ];
 
 const $ = id => document.getElementById(id);
-const show = id => {
-  ["login", "intro", "game", "finished"].forEach(x => $(x).classList.add("hidden"));
-  $(id).classList.remove("hidden");
-};
-const norm = value => value.trim().toLocaleLowerCase("hu-HU").normalize("NFC");
-// A dátumnál a szóköz és a záró pont nem számít, így több szokásos írásmód is elfogadott.
-const normDate = value => value.trim().replace(/\\s+/g, "").replace(/[.\\-/]+$/g, "").replace(/[\\-/]/g, ".").toLocaleLowerCase("hu-HU");
 let current = 0;
+const norm = value => value.trim().normalize("NFC").toLocaleLowerCase("hu-HU");
+const normDate = value => value.replace(/\D/g, "");
 
-function validateLoginField(inputId, errorId, isCorrect, message) {
+function show(id) {
+  ["login", "intro", "game", "finished"].forEach(section => $(section).classList.add("hidden"));
+  $(id).classList.remove("hidden");
+}
+
+function confettiBurst(amount = 75, emojiSet = ["🎄","🎁","⭐","❤️","❄️"]) {
+  const colors = ["#ffd66b","#ff526b","#80f0a2","#fff4d0","#ff8ac2","#6ed8ff","#ffffff"];
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    piece.style.width = `${5 + Math.random() * 9}px`;
+    piece.style.height = `${7 + Math.random() * 13}px`;
+    piece.style.setProperty("--drift", `${(Math.random() - .5) * 300}px`);
+    piece.style.animationDelay = `${Math.random() * .8}s`;
+    piece.style.animationDuration = `${2.5 + Math.random() * 2}s`;
+    document.body.appendChild(piece);
+    piece.addEventListener("animationend", () => piece.remove(), {once:true});
+  }
+  for (let i = 0; i < 10; i++) {
+    const pop = document.createElement("span");
+    pop.className = "pop-emoji";
+    pop.textContent = emojiSet[Math.floor(Math.random() * emojiSet.length)];
+    pop.style.left = `${10 + Math.random() * 80}vw`;
+    pop.style.top = `${35 + Math.random() * 35}vh`;
+    pop.style.animationDelay = `${Math.random() * .35}s`;
+    document.body.appendChild(pop);
+    pop.addEventListener("animationend", () => pop.remove(), {once:true});
+  }
+}
+
+function validateField(inputId, errorId, correct, message) {
   const input = $(inputId);
   const error = $(errorId);
   input.classList.remove("invalid", "valid");
-  if (isCorrect) {
+  if (correct) {
     input.classList.add("valid");
     error.textContent = "";
+    confettiBurst(22, ["⭐","🎄","❤️","✨"]);
     return true;
   }
   input.classList.add("invalid");
@@ -232,35 +349,28 @@ function validateLoginField(inputId, errorId, isCorrect, message) {
 
 $("loginForm").addEventListener("submit", event => {
   event.preventDefault();
-  const nameOk = validateLoginField(
-    "name", "nameError",
+  const nameOK = validateField("name","nameError",
     norm($("name").value) === norm(answers.name),
-    "A név nem stimmel. Próbáld újra!"
-  );
-  const dateOk = validateLoginField(
-    "date", "dateError",
+    "A név nem stimmel. Próbáld újra! 💌");
+  const dateOK = validateField("date","dateError",
     normDate($("date").value) === normDate(answers.date),
-    "A dátum nem stimmel. Például: 2024.11.24."
-  );
-  const petOk = validateLoginField(
-    "pet", "petError",
+    "A dátum nem stimmel. Például: 2024.11.24. 📅");
+  const petOK = validateField("pet","petError",
     norm($("pet").value) === norm(answers.pet),
-    "A háziállat neve nem stimmel. Figyelj az ékezetre is!"
-  );
+    "A háziállat neve nem stimmel. Figyelj az ékezetre! 🐾");
 
-  $("loginError").textContent = "";
-  if (nameOk && dateOk && petOk) {
-    show("intro");
+  if (nameOK && dateOK && petOK) {
+    confettiBurst(130);
+    setTimeout(() => show("intro"), 650);
   } else {
-    const firstInvalid = document.querySelector("#login input.invalid");
-    if (firstInvalid) firstInvalid.focus();
+    const firstWrong = document.querySelector("#login input.invalid");
+    if (firstWrong) firstWrong.focus();
   }
 });
 
-// Gépelés közben az adott mező hibajelzése eltűnik, hogy újra próbálkozhasson.
-["name", "date", "pet"].forEach(id => {
+["name","date","pet"].forEach(id => {
   $(id).addEventListener("input", () => {
-    $(id).classList.remove("invalid", "valid");
+    $(id).classList.remove("invalid","valid");
     $(`${id}Error`).textContent = "";
   });
 });
@@ -268,23 +378,8 @@ $("loginForm").addEventListener("submit", event => {
 $("startBtn").addEventListener("click", () => {
   show("game");
   renderTreasure();
+  confettiBurst(55);
 });
-
-function launchConfetti() {
-  const colors = ["#e8bd68", "#e36b5d", "#8fcf83", "#f7e7c1", "#ffffff", "#d98ac4"];
-  for (let i = 0; i < 150; i++) {
-    const piece = document.createElement("span");
-    piece.className = "confetti-piece";
-    piece.style.left = `${Math.random() * 100}vw`;
-    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
-    piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 260}px`);
-    piece.style.animationDelay = `${Math.random() * 1.8}s`;
-    piece.style.animationDuration = `${2.8 + Math.random() * 2.2}s`;
-    document.body.appendChild(piece);
-    piece.addEventListener("animationend", () => piece.remove());
-  }
-}
 
 function renderTreasure() {
   const item = treasures[current];
@@ -294,26 +389,33 @@ function renderTreasure() {
   $("clueText").textContent = item.clue;
   $("code").value = "";
   $("codeError").textContent = "";
+  $("code").classList.remove("invalid","valid");
 }
 
 $("codeForm").addEventListener("submit", event => {
   event.preventDefault();
   const entered = $("code").value.trim().toUpperCase();
   if (entered.length !== 5) {
-    $("codeError").textContent = "A kód pontosan 5 karakterből áll.";
+    $("code").classList.add("invalid");
+    $("codeError").textContent = "A kód pontosan 5 karakter legyen! 🔐";
     return;
   }
   if (entered !== treasures[current].code.toUpperCase()) {
-    $("codeError").textContent = "Ez most nem az a kód. Nézd meg még egyszer az ajándékot! 🎁";
+    $("code").classList.add("invalid");
+    $("codeError").textContent = "Hoppá! Ez most nem a jó kód. Nézd meg még egyszer! 🎁";
     return;
   }
+
+  $("code").classList.remove("invalid");
+  $("code").classList.add("valid");
+  confettiBurst(current === treasures.length - 1 ? 240 : 90);
   current++;
+
   if (current >= treasures.length) {
     $("bar").style.width = "100%";
-    show("finished");
-    launchConfetti();
+    setTimeout(() => show("finished"), 850);
   } else {
-    renderTreasure();
+    setTimeout(renderTreasure, 700);
   }
 });
 </script>
